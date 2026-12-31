@@ -1,0 +1,131 @@
+<mxfile host="app.diagrams.net" modified="2026-11-04T07:45:00.000Z" agent="Mozilla/5.0" version="24.0.0" type="device">
+  <diagram id="class_diagram_plek_ketiplek" name="Class Diagram WargaSiaga Sesuai Proposal">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 1. «abstract» User (Top Center) -->
+        <mxCell id="user" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;laquo;abstract&amp;raquo;&lt;/b&gt;&lt;br/&gt;&lt;b&gt;User&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;# id: int&lt;br/&gt;# name, email, phone: String&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ User()&lt;br/&gt;+ User(id: int, name: String, email: String, phone: String)&lt;br/&gt;+ getRole(): String&lt;br/&gt;+ getDisplayInfo(): String&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f0fdfa;strokeColor=#0f4c5c;strokeWidth=2;fontColor=#0f4c5c;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="20" width="300" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Citizen (Orange Box) -->
+        <mxCell id="citizen" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#d9531e;padding:4px;&quot;&gt;&lt;b&gt;Citizen&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- nik, rtRw, address: String&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Citizen()&lt;br/&gt;+ Citizen(id, name, email, phone, nik, rtRw, address)&lt;br/&gt;+ getRole() &amp;laquo;override&amp;raquo;&lt;br/&gt;+ getDisplayInfo() &amp;laquo;override&amp;raquo;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff7ed;strokeColor=#d9531e;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="240" width="290" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Officer (Orange Box) -->
+        <mxCell id="officer" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#d9531e;padding:4px;&quot;&gt;&lt;b&gt;Officer&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- nip, department, rank: String&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ Officer()&lt;br/&gt;+ Officer(id, name, email, phone, nip, department, rank)&lt;br/&gt;+ verifyIssue(PublicIssue): void&lt;br/&gt;+ updateStatusWithNote(...): ResolutionHistory&lt;br/&gt;+ getRole() &amp;laquo;override&amp;raquo;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#fff7ed;strokeColor=#d9531e;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="240" width="370" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- 4. «interface» Prioritizable (Left) -->
+        <mxCell id="prioritizable" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;laquo;interface&amp;raquo;&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Prioritizable&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ calculatePriority(waitingDays: int): double&lt;br/&gt;+ getPriorityLevel(): String&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=1.5;fontColor=#0369a1;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="320" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 5. ResolutionHistory (Right) -->
+        <mxCell id="resolution_history" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#475569;padding:4px;&quot;&gt;&lt;b&gt;ResolutionHistory&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- historyId, issueId, officerId: Long&lt;br/&gt;- oldStatus, newStatus: IssueStatus&lt;br/&gt;- note: String, changedAt: LocalDateTime&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ ResolutionHistory()&lt;br/&gt;+ ResolutionHistory(issueId, officerId, oldStatus, newStatus, note)&lt;br/&gt;+ getHistorySummary(): String&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="240" width="410" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- 6. «abstract» PublicIssue (Center Core) -->
+        <mxCell id="public_issue" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;laquo;abstract&amp;raquo;&lt;/b&gt;&lt;br/&gt;&lt;b&gt;PublicIssue&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- id: Long&lt;br/&gt;- title, location, description: String&lt;br/&gt;- urgency, impact: String&lt;br/&gt;- waitingDays: int&lt;br/&gt;- status: IssueStatus&lt;br/&gt;- priorityScore: double&lt;br/&gt;- createdAt: LocalDateTime&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ PublicIssue()&lt;br/&gt;+ PublicIssue(title: String, location: String, urgency: String, impact: String)&lt;br/&gt;+ calculatePriority(int): double&lt;br/&gt;+ getPriorityLevel(): String&lt;br/&gt;+ getCategory(): String&lt;br/&gt;+ getSpecificMetricLabel(): String&lt;br/&gt;+ getSpecificMetricValue(): int&lt;br/&gt;+ getters &amp;amp; setters&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f0fdfa;strokeColor=#0f4c5c;strokeWidth=2;fontColor=#0f4c5c;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="470" width="360" height="340" as="geometry" />
+        </mxCell>
+
+        <!-- 7. «interface» IssueDAO (Right Middle) -->
+        <mxCell id="issue_dao" value="&lt;p style=&quot;margin:0px;text-align:center;&quot;&gt;&lt;b&gt;&amp;laquo;interface&amp;raquo;&lt;/b&gt;&lt;br/&gt;&lt;b&gt;IssueDAO&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ addIssue(PublicIssue): boolean&lt;br/&gt;+ getAllIssues(): List&amp;lt;PublicIssue&amp;gt;&lt;br/&gt;+ getIssueById(id): PublicIssue&lt;br/&gt;+ updateStatusWithHistory(...): boolean&lt;br/&gt;+ deleteIssue(id): boolean&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=1.5;fontColor=#0369a1;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="550" width="330" height="170" as="geometry" />
+        </mxCell>
+
+        <!-- 8. IssueDAOImpl (Right Lower) -->
+        <mxCell id="issue_dao_impl" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#475569;padding:4px;&quot;&gt;&lt;b&gt;IssueDAOImpl&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ IssueDAOImpl()&lt;br/&gt;- resultSetToIssue(): PublicIssue&lt;br/&gt;&amp;nbsp;&amp;nbsp;(Factory Pattern)&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="870" width="330" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 4 Subclasses at Bottom Row (Teal Green Headers) -->
+        <!-- 9. RoadDamage -->
+        <mxCell id="road_damage" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#2a9d8f;padding:4px;&quot;&gt;&lt;b&gt;RoadDamage&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- damageLevel: int (1-5)&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ RoadDamage()&lt;br/&gt;+ RoadDamage(damageLevel: int)&lt;br/&gt;+ calculatePriority() &amp;laquo;override&amp;raquo;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2a9d8f;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="940" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- 10. DrainageIssue -->
+        <mxCell id="drainage_issue" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#2a9d8f;padding:4px;&quot;&gt;&lt;b&gt;DrainageIssue&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- blockageLevel: int (1-5)&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ DrainageIssue()&lt;br/&gt;+ DrainageIssue(blockageLevel: int)&lt;br/&gt;+ calculatePriority() &amp;laquo;override&amp;raquo;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2a9d8f;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="380" y="940" width="300" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- 11. WasteIssue -->
+        <mxCell id="waste_issue" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#2a9d8f;padding:4px;&quot;&gt;&lt;b&gt;WasteIssue&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- accumulationLevel: int (1-5)&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ WasteIssue()&lt;br/&gt;+ WasteIssue(accumulationLevel: int)&lt;br/&gt;+ calculatePriority() &amp;laquo;override&amp;raquo;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2a9d8f;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="720" y="940" width="310" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- 12. StreetLightIssue -->
+        <mxCell id="streetlight_issue" value="&lt;p style=&quot;margin:0px;text-align:center;color:#ffffff;background-color:#2a9d8f;padding:4px;&quot;&gt;&lt;b&gt;StreetLightIssue&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;- affectedLightCount: int&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;+ StreetLightIssue()&lt;br/&gt;+ StreetLightIssue(affectedLightCount: int)&lt;br/&gt;+ calculatePriority() &amp;laquo;override&amp;raquo;&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;whiteSpace=wrap;fillColor=#ffffff;strokeColor=#2a9d8f;strokeWidth=1.5;fontColor=#1e293b;rounded=1;arcSize=4;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="940" width="310" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- === CONNECTORS / EDGES (Sesuai Gambar 1 Plek Ketiplek) === -->
+
+        <!-- Citizen extends User -->
+        <mxCell id="edge_citizen_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="citizen" target="user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Officer extends User -->
+        <mxCell id="edge_officer_user" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="officer" target="user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PublicIssue -> Citizen: dilaporkan oleh -->
+        <mxCell id="edge_issue_citizen" value="dilaporkan oleh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeWidth=1.5;strokeColor=#0f4c5c;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="public_issue" target="citizen">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Officer -> PublicIssue: menangani -->
+        <mxCell id="edge_officer_issue" value="menangani" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;strokeWidth=1.5;strokeColor=#0f4c5c;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="officer" target="public_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PublicIssue implements Prioritizable -->
+        <mxCell id="edge_issue_prioritizable" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="public_issue" target="prioritizable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- PublicIssue <>- ResolutionHistory (1..*) -->
+        <mxCell id="edge_issue_history" value="1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamond;startFill=0;endArrow=none;strokeWidth=1.5;strokeColor=#0f4c5c;labelBackgroundColor=#ffffff;align=right;" edge="1" parent="1" source="public_issue" target="resolution_history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4 Subclasses extends PublicIssue -->
+        <mxCell id="edge_road_issue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="road_damage" target="public_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_drainage_issue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="drainage_issue" target="public_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_waste_issue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="waste_issue" target="public_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="edge_street_issue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="streetlight_issue" target="public_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- IssueDAOImpl implements IssueDAO -->
+        <mxCell id="edge_dao_impl_dao" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=0;dashed=1;strokeWidth=1.5;strokeColor=#0f4c5c;" edge="1" parent="1" source="issue_dao_impl" target="issue_dao">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- IssueDAOImpl ..> PublicIssue (creates) -->
+        <mxCell id="edge_dao_impl_issue" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;dashed=1;strokeWidth=1.5;strokeColor=#0f4c5c;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="issue_dao_impl" target="public_issue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

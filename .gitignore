@@ -1,0 +1,14 @@
+# Build outputs
+target/
+**/target/
+*.war
+*.jar
+*.class
+
+# IDE / OS
+nbproject/private/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
