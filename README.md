@@ -7,7 +7,7 @@ Tugas Besar Mata Kuliah **Pemrograman Berorientasi Objek (PBO)** — Program Stu
 ## Anggota Kelompok
 | No | Nama | NIM | Modul |
 |---|---|---|---|
-| 1 | Mokhammad Bahauddin (Ketua) | 103102400080 | Jalan Rusak & Antrean Prioritas |
+| 1 | Mokhammad Bahauddin | 103102400080 | Jalan Rusak & Antrean Prioritas |
 | 2 | Ariba Raihana Alyashila | 103102400023 | Saluran Air & Portal Pelaporan Warga |
 | 3 | Shindy Yusnidha Azzahra | 103102400042 | Sampah & Autentikasi Petugas |
 | 4 | Atika Caya Maylinda | 103102400027 | Lampu PJU & Riwayat Status |
